@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Owner settings, edited from the /admin dashboard. If the file can't load, the page keeps its built-in content. */
+window.SETTINGS=fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loudon Stop N Go Market | Beer, Cigarettes &amp; Snacks in Loudon, TN</title>
+<meta name="description" content="Convenience store on Highway 72 (TN-72) in Loudon, TN. Ice-cold beer, cigarettes, vapes, sodas, energy drinks and snacks. Open 7 days. Call (423) 237-3629.">
+<meta property="og:title" content="Loudon Stop N Go Market | Convenience Store in Loudon, TN">
+<meta property="og:description" content="Ice-cold beer, cigarettes, vapes, drinks and snacks on Highway 72 in Loudon. Stop in. Grab it. Go.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Loudon Stop N Go Market">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-TN">
+<meta name="geo.placename" content="Loudon, Tennessee">
+<!-- SEO, once the site is live on its domain: add <link rel="canonical" href="https://YOUR-DOMAIN.com/">,
+     make og:image and the schema "image" full https:// addresses, then submit sitemap.xml in Google Search Console. -->
+
+<!-- Link preview image: after the site is live, change this to the full address, e.g. https://YOUR-DOMAIN.com/images/og-storefront.jpg -->
+<meta property="og:image" content="images/og-storefront.jpg">
+
+<!-- Google-friendly business info (helps search and Maps understand the store) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ConvenienceStore",
+  "name": "Loudon Stop N Go Market",
+  "alternateName": ["Stop N Go Market", "Loudon Stop and Go Market", "Loudon Stop & Go Market"],
+  "description": "Convenience store on Highway 72 in Loudon, Tennessee selling ice-cold beer, cigarettes and tobacco, vapes, sodas, energy drinks and snacks.",
+  "priceRange": "$",
+  "currenciesAccepted": "USD",
+  "areaServed": {"@type": "City", "name": "Loudon, Tennessee"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 35.7206112, "longitude": -84.3661956},
+  "telephone": "+1-423-237-3629",
+  "image": "images/storefront.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2350 TN-72",
+    "addressLocality": "Loudon",
+    "addressRegion": "TN",
+    "postalCode": "37774",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"21:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"21:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"21:00"}
+  ],
+  "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJfYb62Rl5XogRHoZSB9Iq8yE"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, friendly roadside store; a sign you read at 45 mph.
+   IDEA: the traffic light in the name: stop (red), slow (amber), go (green).
+   PICTURE: big storefront photo slot in the hero, product photos per category.
+   COLOUR and TYPE: asphalt black, stop red, signal amber; Anton signage + Archivo.
+   LAYOUT: sticky bar with Call button, hero, categories grid, specials band, map + info, footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#f3f3f1);--mute:light-dark(#5a5f66,#a9adb3);
+  --asph:#1b1d21;--red:#d7261e;--amber:#ffb400;--go:#1f9d55;--card:light-dark(#f4f4f2,#1d2024);--line:light-dark(#e2e2de,#2c3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.b-red{background:var(--red);color:#fff}.b-amber{background:var(--amber);color:#1b1d21}.b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* Image placeholder: swap the whole .ph div for an <img> when photos are ready */
+.ph{position:relative;display:grid;place-items:center;text-align:center;padding:18px;border-radius:14px;
+  background:repeating-linear-gradient(135deg,rgba(255,180,0,.12) 0 14px,rgba(255,180,0,.04) 14px 28px),var(--card);
+  border:2px dashed rgba(255,180,0,.75);color:var(--mute);font-size:14px;line-height:1.4}
+.ph b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.ph small{display:block;margin-top:6px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- ===== PREVIEW SWITCHER (for Daye only) — DELETE this whole block before the site goes live ===== -->
+<div id="devbar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;padding:8px 12px;background:#000;color:#fff;font:600 13px/1.2 Archivo,system-ui,sans-serif;position:relative;z-index:100">
+  <span style="opacity:.65">Preview:</span>
+  <a href="https://claude.ai/artifact/AvFbPwJEFhEi5KQRiYJW9S" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#d7261e">Stop N Go Market</a>
+  <a href="https://claude.ai/artifact/EuKWVMVybDegBWM5kRpLRY" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#333">Tobacco Outlet</a>
+  <a href="https://claude.ai/artifact/FydgRinDaNxmAtxmoq4ThB" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#333">QR Signs</a>
+  <span style="width:1px;height:22px;background:#444;margin:0 4px"></span>
+  <span id="devsizes" style="display:inline-flex;gap:4px;background:#222;border-radius:999px;padding:3px">
+    <button type="button" data-w="1280" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">Desktop</button>
+    <button type="button" data-w="820" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">iPad</button>
+    <button type="button" data-w="390" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">Phone</button>
+  </span>
+</div>
+<script>
+{
+  const bar=document.getElementById('devbar');
+  if(location.hash==='#framed'){bar.style.display='none';document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#sister .go');if(!x)return;const u=new URL(x.getAttribute('href'),location.href);if(u.origin!==location.origin)return;e.preventDefault();parent.postMessage({devGo:u.pathname},location.origin);});}
+  else{
+    addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&typeof e.data.devGo==='string')location.href=e.data.devGo;});
+    const ACC='#d7261e';let ov=null,cur=0;
+    const paint=()=>bar.querySelectorAll('#devsizes button').forEach(b=>{const on=+b.dataset.w===cur;b.style.background=on?ACC:'transparent';b.style.color=on?'#fff':'#bbb';});
+    const fit=()=>{if(!ov)return;const f=ov.querySelector('iframe'),top=bar.offsetHeight,
+      s=Math.min(1,(innerWidth-24)/cur),h=(innerHeight-top-24)/s;
+      f.style.width=cur+'px';f.style.height=h+'px';f.style.transform='scale('+s+')';ov.style.top=top+'px';};
+    const show=w=>{cur=w;try{sessionStorage.setItem('dev_w',w);}catch(e){}
+      if(ov){ov.remove();ov=null;document.body.style.overflow='';}
+      if(w){ov=document.createElement('div');
+        ov.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#2a2d31;display:flex;justify-content:center;padding-top:12px;overflow:hidden';
+        const f=document.createElement('iframe');f.title='Device preview';
+        f.src=location.href.split('#')[0]+'#framed';
+        f.style.cssText='border:0;background:#fff;border-radius:22px;box-shadow:0 0 0 8px #111,0 20px 60px rgba(0,0,0,.5);transform-origin:top center;flex:none';
+        ov.appendChild(f);document.body.appendChild(ov);document.body.style.overflow='hidden';fit();}
+      paint();};
+    bar.querySelectorAll('#devsizes button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.w)));
+    addEventListener('resize',fit);
+    let saved=1280;try{saved=+sessionStorage.getItem('dev_w')||1280;}catch(e){}
+    show(saved);
+  }
+}
+</script>
+<!-- ===== END PREVIEW SWITCHER ===== -->
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--asph);color:#fff;border-bottom:4px solid var(--red)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lights{display:flex;flex-direction:column;gap:3px;background:#000;padding:5px 4px;border-radius:7px}
+.lights i{width:10px;height:10px;border-radius:50%;display:block}
+.logo span{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.02em;line-height:1}
+.logo em{font-style:normal;color:var(--amber)}
+.nav{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding:10px 2px}
+.nav a:hover{opacity:1;color:var(--amber)}
+.nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:640px){.nav a:not(.btn):not(.m){display:none}.nav{gap:6px 14px}.nav .btn .full{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Stop N Go Market home">
+      <!-- IMAGE (optional): replace this traffic-light mark with your logo, e.g. <img src="images/logo.png" alt="Stop N Go Market" height="44"> -->
+      <span class="lights" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--amber)"></i><i style="background:var(--go)"></i></span>
+      <span>STOP <em>N</em> GO<br><small style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.18em;opacity:.8">MARKET</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#giveaway" style="color:var(--amber)">Giveaway</a>
+      <a href="#carry">What we carry</a>
+      <a href="#specials" data-open-specials>Specials</a>
+      <a href="#visit">Find us</a>
+      <a class="btn b-red" href="tel:+14232373629" aria-label="Call (423) 237-3629">Call<span class="full"> (423) 237-3629</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--asph);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  background:repeating-linear-gradient(90deg,var(--amber) 0 48px,transparent 48px 84px);opacity:.9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3.5vw,48px);align-items:center;max-width:1360px}
+.hero .kick{font:800 15px/1.35 Archivo,system-ui,sans-serif;letter-spacing:.02em;margin:0 0 12px;text-wrap:balance}
+.hero .slogan{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+.hero .kick{color:var(--amber)}
+.hero .slogan{font-size:clamp(48px,8vw,96px)}
+.hero .slogan .r{color:var(--red)}.hero .slogan .a{color:var(--amber)}.hero .slogan .g{color:#27b862}
+.hero p{font-size:19px;color:#d7d9dc;max-width:34ch;margin:16px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:10px 16px;margin-bottom:22px;text-decoration:none}
+.rating:hover{border-color:var(--amber)}
+.rating .num{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1}
+.rating .num:empty{display:none}
+.stars{color:var(--amber);font-size:22px;letter-spacing:2px;white-space:nowrap}
+.rating small{font-size:14px;color:#d7d9dc;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.addr{margin-top:22px;font-size:15px;color:#b9bdc2}
+.addr strong{color:#fff}
+.hero-img{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:clamp(240px,34vw,520px);object-fit:cover;border-radius:16px;
+  box-shadow:0 0 0 4px var(--amber),0 24px 60px rgba(0,0,0,.5);background:#24272c}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <!-- RATING: set the number and count from the Google listing (leave data-rating="" to show the badge without numbers) -->
+      <a class="rating" id="rating" data-rating="5.0" data-count="29"
+         href="https://www.google.com/maps/place/?q=place_id:ChIJfYb62Rl5XogRHoZSB9Iq8yE">
+        <span class="num" id="rNum"></span><span class="stars" aria-hidden="true">★★★★★</span><small id="rTxt">Read our Google reviews</small>
+      </a>
+      <h1 class="kick">Loudon Stop N Go Market · Convenience store on Highway 72 in Loudon, TN</h1>
+      <p class="slogan"><span class="r">Stop in.</span><br><span class="a">Grab it.</span><br><span class="g">Go.</span></p>
+      <p>Ice-cold beer, cold drinks, energy drinks and snacks, right on TN-72 in Loudon.</p>
+      <div class="cta">
+        <a class="btn b-amber" href="https://www.google.com/maps/dir/?api=1&destination=2350+TN-72+Loudon+TN+37774">Get directions</a>
+        <a class="btn b-ghost" href="tel:+14232373629">Call the store</a>
+        <a class="btn b-ghost" href="https://search.google.com/local/writereview?placeid=ChIJfYb62Rl5XogRHoZSB9Iq8yE">★ Leave a review</a>
+      </div>
+      <div class="addr"><strong>2350 TN-72, Loudon, TN 37774</strong> · <span style="white-space:nowrap">(423) 237-3629</span></div>
+    </div>
+    <div class="hero-media">
+    <img class="hero-img" src="images/storefront.jpg" width="1600" height="900" fetchpriority="high"
+      alt="Loudon Stop N Go Market storefront on Highway 72 in Loudon, TN at sunset, with red roof and lit OPEN sign">
+    <div class="jg">
+      <!-- JINGLE: put the audio file in an "audio" folder and set JINGLE_SRC below, e.g. "audio/jingle.mp3". Until then a placeholder tune plays. -->
+      <button class="jbtn" id="jingleBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="jt">♪ Play the Stop N Go jingle</span></button>
+    </div>
+<style>
+.jg{display:flex;justify-content:center;margin-top:20px}
+.jbtn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px 0 18px;border-radius:999px;border:2px solid #ffb400;background:rgba(255,255,255,.06);
+  color:#fff;font:800 17px/1 Archivo,system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.jbtn:hover{background:#ffb400;color:#16181b;transform:translateY(-2px)}
+.jbtn:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.eq i{width:4px;height:6px;border-radius:2px;background:currentColor;display:block}
+.jbtn.playing{background:#ffb400;color:#16181b;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 28px #ffb400}
+.jbtn.playing .eq i{animation:jEq .5s ease-in-out infinite alternate}
+.jbtn.playing .eq i:nth-child(2){animation-delay:-.2s}.jbtn.playing .eq i:nth-child(3){animation-delay:-.35s}.jbtn.playing .eq i:nth-child(4){animation-delay:-.1s}.jbtn.playing .eq i:nth-child(5){animation-delay:-.45s}
+@keyframes jEq{from{height:4px}to{height:20px}}
+</style>
+<script>
+{
+  let JINGLE_SRC = "audio/jingle-market.mp3"; // "Stop N Go Market" jingle, volume raised for phones
+  const NOTES = [[72,1],[76,1],[79,1],[84,2],[0,1],[79,1],[84,1],[88,3],[0,1],[86,1],[84,1],[81,1],[79,1],[84,4]]; // placeholder tune: [midi note, beats]
+  const btn=document.getElementById('jingleBtn'), label=btn.querySelector('.jt'); let idle=label.textContent;
+  window.SETTINGS.then(S=>{const j=S&&S.jingle;if(!j)return;
+    if(j.enabled===false){const w=btn.closest('.jg');if(w)w.remove();return;}
+    if(j.file)JINGLE_SRC=j.file;
+    if(j.label){idle=j.label;if(!btn.classList.contains('playing'))label.textContent=j.label;}});
+  let ctx=null, oscs=[], audio=null, timer=0;
+  const stop=()=>{clearTimeout(timer);oscs.forEach(o=>{try{o.stop()}catch(e){}});oscs=[];if(audio){audio.pause();audio=null;}
+    btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');label.textContent=idle;};
+  const synth=()=>{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended')ctx.resume();
+    let t=ctx.currentTime+.05; const B=0.15;
+    for(const [n,b] of NOTES){ if(n){ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='square'; o.frequency.value=440*Math.pow(2,(n-69)/12);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+b*B*.95);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+b*B); oscs.push(o);} t+=b*B; }
+    timer=setTimeout(stop,(t-ctx.currentTime)*1000+150);
+  };
+  btn.addEventListener('click',()=>{
+    if(btn.classList.contains('playing')){stop();return;}
+    btn.classList.add('playing');btn.setAttribute('aria-pressed','true');label.textContent='Playing… tap to stop';
+    try{ if(JINGLE_SRC){audio=new Audio(JINGLE_SRC);audio.onended=stop;audio.play().catch(stop);} else synth(); }catch(e){stop();}
+  });
+}
+</script>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== DRIVE-THRU STRIP ===== -->
+<style>
+.dthru{background:var(--dt-bg);color:#fff;overflow:hidden;border-top:4px solid var(--dt-a);border-bottom:4px solid var(--dt-a)}
+.dt-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center;padding-top:22px;padding-bottom:22px}
+.dt-tag{display:inline-block;font:800 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.16em;color:var(--dt-ink);background:var(--dt-c);border-radius:999px;padding:7px 12px;margin-bottom:10px}
+.dthru h2{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1;color:#fff}
+.dthru h2 span{color:var(--dt-c)}
+.dthru p{margin:10px 0 0;font-size:17px;color:rgba(255,255,255,.82);max-width:34ch}
+.dt-scene{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(#ffffff14,#ffffff05 60%,transparent)}
+.dt-road{position:absolute;left:0;right:0;bottom:0;height:46px;background:#2b2e33;border-top:3px solid #3a3e45}
+.dt-road::after{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:repeating-linear-gradient(90deg,#f5d36a 0 34px,transparent 34px 64px);opacity:.85}
+.dt-booth{position:absolute;right:13%;bottom:44px;width:120px;height:96px}
+.dt-sign{position:absolute;right:calc(13% + 132px);bottom:102px;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.05em;color:var(--dt-ink);background:var(--dt-c);padding:8px 12px 7px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
+.dt-sign i{display:inline-block;font-style:normal;margin-left:6px;animation:dtArrow 1s ease-in-out infinite}
+.dt-sign::after{content:"";position:absolute;right:14px;bottom:-58px;width:5px;height:58px;margin-left:-2px;background:#888}
+.dt-car{position:absolute;bottom:20px;left:-30%;width:150px;height:auto;animation:dtDrive 8s cubic-bezier(.45,.05,.35,1) infinite}
+.dt-car .wh{transform-box:fill-box;transform-origin:center;animation:dtSpin .6s linear infinite}
+.dt-bag{position:absolute;bottom:64px;right:calc(13% + 64px);width:30px;opacity:0;animation:dtBag 8s ease infinite}
+.dt-car .puff{opacity:0;animation:dtPuff 8s ease infinite}
+@keyframes dtDrive{0%{left:-30%}32%{left:calc(87% - 230px)}62%{left:calc(87% - 230px)}100%{left:112%}}
+@keyframes dtBag{0%,36%{opacity:0;transform:translate(0,0) scale(.6)}42%{opacity:1;transform:translate(-6px,-10px) scale(1.1)}52%{opacity:1;transform:translate(-30px,8px) scale(1)}58%,100%{opacity:0;transform:translate(-40px,16px) scale(.8)}}
+@keyframes dtPuff{0%,60%{opacity:0}66%{opacity:.7}80%,100%{opacity:0}}
+@keyframes dtSpin{to{transform:rotate(360deg)}}
+@keyframes dtArrow{50%{transform:translateX(5px)}}
+@media(max-width:760px){.dt-in{grid-template-columns:1fr;padding-left:20px;padding-right:20px}.dt-scene{height:136px}.dt-booth{right:4%;transform:scale(.85);transform-origin:bottom right}.dt-sign{right:calc(4% + 112px);bottom:92px;font-size:15px}.dt-sign::after{height:48px;bottom:-48px}.dt-bag{right:calc(4% + 52px)}
+@keyframes dtDrive{0%{left:-40%}32%{left:calc(96% - 210px)}62%{left:calc(96% - 210px)}100%{left:115%}}}
+@media (prefers-reduced-motion:reduce){.dt-car{animation:none;left:calc(87% - 230px)}.dt-car .wh,.dt-bag,.dt-sign i,.dt-car .puff{animation:none}}
+</style>
+<section class="dthru" aria-labelledby="dtTitle" style="--dt-bg:#1b1d21;--dt-a:#d7261e;--dt-c:#ffb400;--dt-ink:#16181b">
+  <div class="wrap dt-in">
+    <div>
+      <span class="dt-tag">STAY IN YOUR CAR</span>
+      <h2 id="dtTitle">Drive-thru <span>open</span></h2>
+      <p>Roll up to the window for cold drinks, snacks and smokes. We'll hand it right out, no parking needed.</p>
+    </div>
+    <div class="dt-scene" aria-hidden="true">
+      <div class="dt-road"></div>
+      <div class="dt-sign">DRIVE-THRU<i>&#10140;</i></div>
+      <svg class="dt-booth" viewBox="0 0 120 96">
+        <rect x="6" y="22" width="108" height="74" rx="4" fill="#e9e4da"/>
+        <path d="M0 22h120l-6 14H6z" fill="#d7261e"/>
+        <path d="M12 22h12l-3 14h-12zM36 22h12l-3 14h-12zM60 22h12l-3 14h-12zM84 22h12l-3 14h-12zM108 22h12l-4 14h-11z" fill="#fff" opacity=".9"/>
+        <rect x="20" y="44" width="60" height="38" rx="4" fill="#9fd3ef" stroke="#555" stroke-width="3"/>
+        <path d="M26 50l18-0M26 56l10 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <rect x="14" y="80" width="72" height="6" rx="2" fill="#777"/>
+        <rect x="90" y="44" width="18" height="52" rx="2" fill="#bdb6a8"/>
+        <circle cx="50" cy="8" r="7" fill="#ffb400"/><path d="M50 15v7" stroke="#777" stroke-width="3"/>
+      </svg>
+      <svg class="dt-bag" viewBox="0 0 30 34"><path d="M4 10h22l-2 22H6z" fill="#c9a26b"/><path d="M10 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#8a6a3e" stroke-width="2.4"/><circle cx="15" cy="21" r="4" fill="#d7261e"/></svg>
+      <svg class="dt-car" viewBox="0 0 150 70">
+        <ellipse class="puff" cx="6" cy="56" rx="8" ry="5" fill="#ffffff"/>
+        <path d="M10 50c0-9 4-14 14-16l14-14c4-4 8-6 14-6h40c7 0 11 3 15 8l10 12h12c8 0 13 5 13 12v10H10z" fill="#d7261e"/>
+        <path d="M46 22c3-3 5-4 9-4h16v16H36zM77 18h17c4 0 7 2 9 5l8 11H77z" fill="#bfe6f7"/>
+        <path d="M10 50h130" stroke="#00000033" stroke-width="2"/>
+        <circle cx="132" cy="44" r="4" fill="#ffe08a"/>
+        <rect x="16" y="42" width="8" height="4" rx="2" fill="#ff6b6b"/>
+        <g class="wh"><circle cx="40" cy="58" r="11" fill="#1d1f22"/><circle cx="40" cy="58" r="4.5" fill="#cfcfcf"/><path d="M40 49v18M31 58h18" stroke="#555" stroke-width="2"/></g>
+        <g class="wh"><circle cx="112" cy="58" r="11" fill="#1d1f22"/><circle cx="112" cy="58" r="4.5" fill="#cfcfcf"/><path d="M112 49v18M103 58h18" stroke="#555" stroke-width="2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- ===== END DRIVE-THRU STRIP ===== -->
+
+
+<!-- ===== GIVEAWAY: turned on/off and edited from the /admin dashboard (settings.json); hides itself after "hide_after" ===== -->
+<style>
+.gv{position:relative;overflow:hidden;background:#1436a8;color:#fff;isolation:isolate}
+.gv::before{content:"";position:absolute;left:50%;top:38%;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;z-index:-2;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.09) 0 7deg,transparent 7deg 18deg);animation:gvSpin 60s linear infinite}
+.gv::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 35%,rgba(255,180,0,.28),transparent 55%)}
+@keyframes gvSpin{to{transform:rotate(360deg)}}
+.gv .wrap{text-align:center}
+.gv-star{position:absolute;color:#ffd400;font-size:22px;animation:gvTw 2.4s ease-in-out infinite;z-index:-1}
+@keyframes gvTw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
+.gv-title{font-family:Anton,Impact,sans-serif;font-size:clamp(56px,11vw,124px);line-height:1;margin:0;letter-spacing:.02em;white-space:nowrap}
+.gv-title span{display:inline-block;color:#e8231b;-webkit-text-stroke:3px #fff;paint-order:stroke fill;
+  text-shadow:0 6px 0 #8d0d08,0 10px 24px rgba(0,0,0,.4);animation:gvWave 2.2s ease-in-out infinite}
+@keyframes gvWave{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-4deg)}}
+.gv-ribbon{display:inline-block;margin:14px 0 6px;padding:10px 34px;background:#ffd400;color:#16181b;font-family:Anton,Impact,sans-serif;
+  font-size:clamp(24px,4vw,38px);letter-spacing:.03em;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);animation:gvPulse 1.6s ease-in-out infinite}
+@keyframes gvPulse{50%{transform:scale(1.05)}}
+.gv-lead{margin:8px auto 0;font-size:18px;color:#dfe6ff;max-width:52ch}
+/* prizes */
+.prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:34px 0 10px}
+.prize{background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.2);border-radius:18px;padding:18px 14px 16px;animation:gvFloat 3.4s ease-in-out infinite}
+.prize:nth-child(2){animation-delay:-1.1s}.prize:nth-child(3){animation-delay:-2.2s}
+@keyframes gvFloat{50%{transform:translateY(-10px)}}
+.prize .art{height:150px;display:grid;place-items:center;position:relative}
+.prize b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;margin-top:10px;letter-spacing:.02em}
+.prize small{color:#c9d4ff;font-size:14px}
+.tv{width:190px;height:112px;border-radius:8px;background:#0b0f1e;border:6px solid #222;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tv::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#3b7bff,#0b1d6b 70%)}
+.tv::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-15deg);animation:gvShine 3s ease-in-out infinite}
+@keyframes gvShine{0%,40%{left:-60%}80%,100%{left:130%}}
+.tv i{position:absolute;inset:0;display:grid;place-items:center;font:normal 40px Anton,Impact,sans-serif;color:#fff;z-index:1;text-shadow:0 0 12px #6aa1ff}
+.legs{position:absolute;bottom:4px;width:150px;display:flex;justify-content:space-between}.legs::before,.legs::after{content:"";width:6px;height:16px;background:#222;border-radius:2px}
+.spk{width:92px;height:140px;border-radius:22px;background:linear-gradient(#262a31,#0d0f12);position:relative;box-shadow:0 12px 30px rgba(0,0,0,.5);display:grid;place-items:center}
+.spk::before{content:"";width:70px;height:96px;border-radius:40px;background:conic-gradient(#ff2d55,#ffd400,#2bd96b,#29b6ff,#a855f7,#ff2d55);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+  animation:gvHue 2s linear infinite;filter:drop-shadow(0 0 8px #a855f7)}
+@keyframes gvHue{to{filter:hue-rotate(360deg) drop-shadow(0 0 8px #29b6ff)}}
+.spk::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:#111;box-shadow:inset 0 0 0 4px #333;animation:gvBeat .5s ease-in-out infinite alternate}
+@keyframes gvBeat{to{transform:scale(1.18)}}
+.buds{width:104px;height:84px;border-radius:26px;background:linear-gradient(#fff,#e3e6ea);position:relative;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.buds::before{content:"";position:absolute;left:0;right:0;top:30px;height:2px;background:#cfd3d8}
+.buds::after{content:"";position:absolute;left:50%;top:48px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#2bd96b;box-shadow:0 0 8px #2bd96b;animation:gvBlink 1.2s steps(2) infinite}
+@keyframes gvBlink{50%{opacity:.2}}
+.bud{position:absolute;top:-34px;width:20px;height:46px;border-radius:12px 12px 8px 8px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.3);animation:gvBud 2.4s ease-in-out infinite}
+.bud.l{left:24px;transform-origin:bottom}.bud.r{right:24px;animation-delay:-1.2s}
+@keyframes gvBud{50%{transform:translateY(-8px) rotate(6deg)}}
+.ap{width:146px;height:146px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 5px #ffd400,0 0 30px rgba(255,212,0,.55),0 12px 30px rgba(0,0,0,.45);animation:gvApGlow 1.8s ease-in-out infinite alternate}
+.ap img{width:118px;height:auto;display:block;animation:gvAp 3s ease-in-out infinite}
+@keyframes gvAp{50%{transform:rotate(-6deg) scale(1.06)}}
+@keyframes gvApGlow{to{box-shadow:0 0 0 5px #ffd400,0 0 46px rgba(255,212,0,.85),0 12px 30px rgba(0,0,0,.45)}}
+.ap.sp img{width:126px;animation:gvThump .55s ease-in-out infinite alternate}
+@keyframes gvThump{from{transform:scale(1)}to{transform:scale(1.07)}}
+.ap.sp{box-shadow:0 0 0 5px #ffd400,0 0 34px rgba(122,255,60,.6),0 12px 30px rgba(0,0,0,.45);animation:gvSpGlow 1.1s ease-in-out infinite alternate}
+@keyframes gvSpGlow{to{box-shadow:0 0 0 5px #ffd400,0 0 54px rgba(122,255,60,.95),0 12px 30px rgba(0,0,0,.45)}}
+.ap{position:relative}
+.ap.tvp img{width:132px;animation:gvSway 4s ease-in-out infinite}
+@keyframes gvSway{50%{transform:rotate(3deg) scale(1.05)}}
+.ap.tvp{box-shadow:0 0 0 5px #ffd400,0 0 34px rgba(232,35,27,.6),0 12px 30px rgba(0,0,0,.45);animation:gvTvGlow 1.6s ease-in-out infinite alternate}
+@keyframes gvTvGlow{to{box-shadow:0 0 0 5px #ffd400,0 0 56px rgba(255,120,40,.95),0 12px 30px rgba(0,0,0,.45)}}
+.ap.tvp::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-15deg);animation:gvShine 3s ease-in-out infinite}
+/* entry tickets */
+.tickets{display:grid;gap:14px;max-width:820px;margin:30px auto 0;text-align:left}
+.tk{display:flex;align-items:center;gap:16px;background:#ffd400;color:#16181b;border-radius:16px;padding:14px 22px;border:3px solid #e8231b;
+  box-shadow:0 8px 0 #b0100a}
+/* entry strips stay still (no slide-in) */
+.tk .st{flex:none;color:#e8231b;font-size:30px;animation:gvSpin 6s linear infinite}
+.tk .tx{flex:1;font-weight:800;font-size:17px;line-height:1.25}.tk .tx small{display:block;font-weight:600;font-size:14px;color:#3b3f45}
+.tk .amt{flex:none;font-family:Anton,Impact,sans-serif;font-size:clamp(30px,5vw,46px);color:#e8231b;white-space:nowrap;-webkit-text-stroke:1px #fff}
+/* countdown */
+.draw{margin:38px auto 0;display:inline-block;background:#e8231b;border-radius:20px;padding:20px clamp(16px,3vw,34px) 22px;box-shadow:0 0 0 4px #ffd400,0 18px 40px rgba(0,0,0,.35);animation:gvGlow 2s ease-in-out infinite alternate}
+@keyframes gvGlow{to{box-shadow:0 0 0 4px #ffd400,0 0 40px rgba(255,212,0,.7)}}
+.draw h3{font-size:clamp(26px,4vw,38px);margin:0}.draw h3 em{font-style:normal;color:#ffd400}
+.draw p{margin:4px 0 14px;font-weight:600}
+.cd{display:flex;justify-content:center;gap:10px}
+.cd div{background:#16181b;border-radius:12px;min-width:74px;padding:8px 6px 6px;perspective:300px}
+.cd span{display:block;font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1.1;color:#ffd400}
+.cd span.flip{animation:gvFlip .45s ease-out}
+@keyframes gvFlip{from{transform:rotateX(-90deg);opacity:.3}to{transform:none;opacity:1}}
+.cd small{font-size:12px;color:#c7cbd1}
+.flag{height:18px;margin-top:40px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/18px 18px;animation:gvRace 1.2s linear infinite}
+@keyframes gvRace{to{background-position:36px 0}}
+.gv-fine{font-size:13px;color:#c9d4ff;margin:14px auto 0;max-width:70ch}
+.gv .btn{margin-top:22px}
+@media(max-width:700px){.prizes{grid-template-columns:minmax(0,1fr)}.prize .art{height:130px}.tk{padding:12px 14px;gap:10px}.tk .st{display:none}.cd div{min-width:62px}.cd span{font-size:32px}}
+</style>
+<section class="gv band" id="giveaway" aria-labelledby="gvTitle">
+  <span class="gv-star" style="left:6%;top:12%">★</span><span class="gv-star" style="left:88%;top:9%;animation-delay:-.8s">★</span>
+  <span class="gv-star" style="left:14%;top:46%;animation-delay:-1.6s">★</span><span class="gv-star" style="left:92%;top:44%;animation-delay:-.4s">★</span>
+  <span class="gv-star" style="left:4%;top:78%;animation-delay:-1.2s">★</span><span class="gv-star" style="left:95%;top:80%;animation-delay:-2s">★</span>
+  <div class="wrap">
+    <h2 class="gv-title" id="gvTitle" aria-label="Giveaway!"></h2>
+    <div class="gv-ribbon">★ ENTER TO WIN! ★</div>
+    <p class="gv-lead">Shop with us this month and earn entries into our big holiday drawing.</p>
+
+    <div class="prizes">
+      <div class="prize"><div class="art"><div class="ap tvp"><img src="images/tv.jpg" width="320" height="320" alt="55-inch flat screen TV" loading="lazy"></div></div><b>55" FLAT SCREEN TV</b><small>Grand prize</small></div>
+      <div class="prize"><div class="art"><div class="ap sp"><img src="images/speaker.jpg" width="320" height="320" alt="Monster light-up party speaker" loading="lazy"></div></div><b>MONSTER SPEAKER</b><small>Light-up party speaker</small></div>
+      <div class="prize"><div class="art"><div class="ap"><img src="images/airpods.jpg" width="320" height="320" alt="AirPods in charging case" loading="lazy"></div></div><b>AIRPODS</b><small>Wireless earbuds</small></div>
+    </div>
+
+    <div class="tickets">
+      <div class="tk"><span class="st">★</span><div class="tx">1 entry for each<small>purchase of beer, cigarettes and tobacco products</small></div><div class="amt">$20</div></div>
+      <div class="tk"><span class="st">★</span><div class="tx">1 entry for every<small>spent on disposable vapes, THC vapes, mushrooms, etc.</small></div><div class="amt">$44.99</div></div>
+      <div class="tk"><span class="st">★</span><div class="tx">1 entry for every<small>purchase in botanical products</small></div><div class="amt">$99.99</div></div>
+      <div class="tk"><span class="st">★</span><div class="tx">1 entry for each<small>spent on lottery tickets</small></div><div class="amt">$100</div></div>
+    </div>
+
+    <div class="draw" id="gvDraw">
+      <h3>Come by <em>Dec. 30th @ 6:00 PM</em></h3>
+      <p>for the drawing and FREE refreshments!</p>
+      <div class="cd" id="gvCd" aria-live="off">
+        <div><span data-u="d">--</span><small>days</small></div><div><span data-u="h">--</span><small>hours</small></div>
+        <div><span data-u="m">--</span><small>min</small></div><div><span data-u="s">--</span><small>sec</small></div>
+      </div>
+    </div>
+    <div><a class="btn b-amber" id="gvGo" href="https://www.google.com/maps/dir/?api=1&destination=2350+TN-72+Loudon+TN+37774">Come get your entries →</a></div>
+    <!-- RULES: add the store's official rules line here, e.g. free-entry method and whether winners must be present -->
+    <p class="gv-fine">Must be 21+ to purchase age-restricted products. See store for official rules.</p>
+  </div>
+  <div class="flag" aria-hidden="true"></div>
+</section>
+<script>
+{
+  /* Giveaway: everything here comes from settings.json (dashboard). Built-in content above is the fallback. */
+  const sec=document.getElementById('giveaway');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  // "YYYY-MM-DDTHH:mm" read as Loudon (Eastern) time
+  const etDate=v=>{const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);if(!m)return new Date(NaN);
+    const utc=Date.UTC(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(utc)).map(x=>[x.type,x.value]));
+    const asET=Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute);return new Date(utc+(utc-asET));};
+  const FX={shine:'tvp',thump:'sp',tilt:''};
+  const kill=()=>{sec.remove();document.querySelectorAll('a[href="#giveaway"]').forEach(a=>a.remove());};
+  const render=G=>{
+    if(G.ribbon)sec.querySelector('.gv-ribbon').textContent='★ '+G.ribbon+' ★';
+    if(G.lead)sec.querySelector('.gv-lead').textContent=G.lead;
+    if(Array.isArray(G.prizes)&&G.prizes.length)sec.querySelector('.prizes').innerHTML=G.prizes.map(p=>
+      '<div class="prize"><div class="art">'+(p.image?'<div class="ap '+(FX[p.effect]||'')+'"><img src="'+esc(p.image)+'" width="320" height="320" alt="'+esc(p.name)+'" loading="lazy"></div>':'')+
+      '</div><b>'+esc(p.name)+'</b><small>'+esc(p.note)+'</small></div>').join('');
+    if(Array.isArray(G.entries)&&G.entries.length)sec.querySelector('.tickets').innerHTML=G.entries.map(e=>
+      '<div class="tk"><span class="st">★</span><div class="tx">'+esc(e.label)+'<small>'+esc(e.detail)+'</small></div><div class="amt">'+esc(e.amount)+'</div></div>').join('');
+    else sec.querySelector('.tickets').remove();
+    const D=etDate(G.draw_date);
+    if(!isNaN(D)){const day=D.toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'}),
+      t=D.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+      sec.querySelector('#gvDraw h3').innerHTML='Come by <em>'+esc(day)+' @ '+esc(t)+'</em>';}
+    if(G.draw_note)sec.querySelector('#gvDraw p').textContent=G.draw_note;
+    if(G.button)document.getElementById('gvGo').textContent=G.button+' →';
+    if(G.fine_print)sec.querySelector('.gv-fine').textContent=G.fine_print;
+  };
+  const start=DRAW=>{
+    document.getElementById('gvTitle').innerHTML=[...'GIVEAWAY!'].map((c,i)=>'<span aria-hidden="true" style="animation-delay:'+(i*.09).toFixed(2)+'s">'+c+'</span>').join('');
+    const els={};sec.querySelectorAll('.cd span').forEach(s=>els[s.dataset.u]=s);
+    const pad=n=>String(n).padStart(2,'0');
+    const tick=()=>{if(isNaN(DRAW)){document.getElementById('gvCd').remove();return false;}
+      let t=Math.max(0,DRAW-Date.now());
+      if(t===0){document.getElementById('gvDraw').innerHTML='<h3>The drawing is <em>happening now!</em></h3><p>Thanks to everyone who entered!</p>';return false;}
+      const v={d:Math.floor(t/864e5),h:Math.floor(t/36e5)%24,m:Math.floor(t/6e4)%60,s:Math.floor(t/1e3)%60};
+      for(const k in v){const txt=k==='d'?String(v[k]):pad(v[k]);if(els[k].textContent!==txt){els[k].textContent=txt;els[k].classList.remove('flip');void els[k].offsetWidth;els[k].classList.add('flip');}}
+      return true;};
+    if(tick()){const iv=setInterval(()=>{if(!tick())clearInterval(iv);},1000);}
+    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const confetti=(x,y)=>{if(calm)return;const C=['#e8231b','#ffd400','#ffffff','#29b6ff','#2bd96b'];
+      for(let i=0;i<70;i++){const d=document.createElement('i'),s=6+Math.random()*9;
+        d.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+(s*(Math.random()<.5?1:.45))+'px;background:'+C[i%C.length]+';border-radius:'+(Math.random()<.4?'50%':'2px')+';z-index:80;pointer-events:none';
+        document.body.appendChild(d);const a=Math.random()*Math.PI*2,v=150+Math.random()*300,dx=Math.cos(a)*v,dy=Math.sin(a)*v-160,r=Math.random()*900-450;
+        d.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate('+(dx*.75)+'px,'+dy+'px) rotate('+(r/2)+'deg)',opacity:1,offset:.45},{transform:'translate('+dx+'px,'+(dy+360)+'px) rotate('+r+'deg)',opacity:0}],
+          {duration:1300+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)',delay:Math.random()*120}).onfinish=()=>d.remove();}};
+    const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){sec.classList.add('in');const r=sec.querySelector('.gv-title').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);io.disconnect();}}},{threshold:.25});
+    io.observe(sec);
+    document.getElementById('gvGo').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);});
+  };
+  window.SETTINGS.then(S=>{
+    const fromFile=!!(S&&S.giveaway);
+    const G=Object.assign({enabled:true,draw_date:'2026-12-30T18:00',hide_after:'2027-01-01'},fromFile?S.giveaway:{});
+    if(G.enabled===false)return kill();
+    if(Date.now()>=etDate(G.hide_after))return kill();
+    if(fromFile)render(G);
+    start(etDate(G.draw_date));
+  });
+}
+</script>
+<!-- ===== END GIVEAWAY ===== -->
+<style>
+.carry h2{margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.cat{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cat .ph{border-radius:0;border-width:0 0 2px;min-height:200px}
+.cat-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:4px solid var(--amber)}
+.cat div.t{padding:16px 18px 20px}
+.cat h3{font-size:28px;margin-bottom:6px}
+.cat.ci{position:relative;border-top:5px solid var(--c);transition:transform .25s ease,box-shadow .25s ease}
+.cat.ci:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.cat.ci .cat-img{border-bottom:0;transition:transform .5s ease}
+.cat.ci:hover .cat-img{transform:scale(1.05)}
+.cat.ci .imgw{overflow:hidden}
+.cat-art{aspect-ratio:4/3;transition:transform .5s ease}.cat-art svg{display:block;width:100%;height:100%}
+.cat.ci:hover .cat-art{transform:scale(1.05)}
+.cat.ci h3{font-size:26px}
+.cat.ci .brands{margin-top:10px;font-size:14px;line-height:1.5}
+.cat.ci .brands b{color:var(--ink)}
+.carry-note{margin-top:22px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){.cat.ci,.cat.ci:hover,.cat.ci:hover .cat-img{transition:none;transform:none}}
+.cat p{margin:0;color:var(--mute);font-size:16px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+</style>
+<section class="carry band" id="carry">
+  <div class="wrap">
+    <h2>What we carry in Loudon</h2>
+    <p class="lead">Ice-cold beer, cigarettes and tobacco, vapes, sodas and energy drinks: the stuff you actually stop for, ready at the register.</p>
+    <div class="grid" id="cats"></div>
+    <p class="carry-note">Beer, seltzers, tobacco, nicotine, vape and botanical products are 21+ with valid ID. Tennessee Lottery scratch-offs sold here. Selection varies, so call to ask about a specific item.</p>
+  </div>
+</section>
+
+<script>/* keep in-page links (Products etc.) from hiding section titles under the sticky header */
+(()=>{const h=document.querySelector('header.top');if(!h)return;const set=()=>document.documentElement.style.scrollPaddingTop=(h.offsetHeight+8)+'px';set();
+if(window.ResizeObserver)new ResizeObserver(set).observe(h);else addEventListener('resize',set);})();</script>
+<style>
+.spec{background:var(--red);color:#fff}
+.spec .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px clamp(40px,9vw,140px)}
+@media(max-width:700px){.spec .wrap{justify-content:flex-start}}
+.spec p{margin:8px 0 0;font-size:18px;color:#ffe3e1;max-width:46ch}
+.btn-xl{min-height:68px;padding:0 40px;font-size:21px;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .15s}
+.btn-xl:hover{transform:translateY(-2px)}
+.peek{position:relative;display:inline-block}
+.peek .btn{position:relative;z-index:1;overflow:hidden}
+.peek .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg)}
+.peek:hover .btn::after{animation:pkShine .7s ease-out}
+@keyframes pkShine{to{left:130%}}
+.peek:hover .btn{animation:pkWig .6s ease-in-out}
+@keyframes pkWig{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.08)}60%{transform:rotate(-3deg) scale(1.06)}80%{transform:rotate(2deg) scale(1.04)}}
+.peek .it{position:absolute;left:50%;top:50%;width:36px;height:56px;margin:-28px 0 0 -18px;z-index:0;opacity:0;pointer-events:none;
+  transform:scale(.2);transition:transform .55s cubic-bezier(.2,1.7,.4,1) var(--d),opacity .2s var(--d)}
+.peek .it svg{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.peek:hover .it,.peek:focus-within .it{opacity:1;transform:translate(calc(var(--x) * var(--k,1)),calc(var(--y) * var(--k,1))) rotate(var(--r)) scale(1)}
+@media(max-width:700px){.peek{--k:.5}}
+.peek:hover .it svg,.peek:focus-within .it svg{animation:pkBob .9s ease-in-out infinite alternate;animation-delay:calc(var(--d) + .5s)}
+@keyframes pkBob{to{transform:translateY(-7px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.peek .it{display:none}}
+@media(max-width:600px){.peek{display:block}}
+
+@media(max-width:600px){.btn-xl{width:100%;justify-content:center}}
+</style>
+<section class="spec band" id="specials">
+  <div class="wrap">
+    <div>
+      <h2>This week's specials</h2>
+      <p>Deals change often. Tap to see what's on sale right now, or call ahead to check.</p>
+    </div>
+    <span class="peek"><span class="it" aria-hidden="true" style="--x:-150px;--y:-46px;--r:-24deg;--d:0s;width:36px;height:56px;margin:-28px 0 0 -18px"><svg viewBox="0 0 30 50"><rect x="2" y="5" width="26" height="42" rx="5" fill="#e8231b"/><rect x="5" y="1" width="20" height="6" rx="2" fill="#d7dade"/><rect x="2" y="19" width="26" height="12" fill="#fff"/><rect x="6" y="8" width="3" height="36" rx="1.5" fill="#fff" opacity=".35"/></svg></span><span class="it" aria-hidden="true" style="--x:150px;--y:-50px;--r:22deg;--d:0.05s;width:36px;height:56px;margin:-28px 0 0 -18px"><svg viewBox="0 0 30 50"><rect x="2" y="5" width="26" height="42" rx="5" fill="#1d4ed8"/><rect x="5" y="1" width="20" height="6" rx="2" fill="#d7dade"/><rect x="2" y="19" width="26" height="12" fill="#e8eefc"/><rect x="6" y="8" width="3" height="36" rx="1.5" fill="#fff" opacity=".35"/></svg></span><span class="it" aria-hidden="true" style="--x:-205px;--y:16px;--r:-38deg;--d:0.1s;width:36px;height:56px;margin:-28px 0 0 -18px"><svg viewBox="0 0 30 50"><rect x="2" y="5" width="26" height="42" rx="5" fill="#1f9d55"/><rect x="5" y="1" width="20" height="6" rx="2" fill="#d7dade"/><rect x="2" y="19" width="26" height="12" fill="#111"/><rect x="6" y="8" width="3" height="36" rx="1.5" fill="#fff" opacity=".35"/></svg></span><span class="it" aria-hidden="true" style="--x:205px;--y:14px;--r:26deg;--d:0.15s;width:40px;height:58px;margin:-29px 0 0 -20px"><svg viewBox="0 0 34 50"><path d="M3 6l4-3 4 3 4-3 4 3 4-3 4 3 4-3v41l-4 3-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#ffc300"/><ellipse cx="17" cy="25" rx="10" ry="7" fill="#e8231b"/><rect x="9" y="36" width="16" height="4" rx="2" fill="#fff" opacity=".8"/></svg></span><span class="it" aria-hidden="true" style="--x:-95px;--y:-84px;--r:-12deg;--d:0.2s;width:26px;height:60px;margin:-30px 0 0 -13px"><svg viewBox="0 0 24 56"><rect x="8" y="1" width="8" height="6" rx="1" fill="#e8231b"/><path d="M8 7h8v8l4 6v31a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V21l4-6z" fill="#3b1d10"/><rect x="4" y="28" width="16" height="12" fill="#e8231b"/></svg></span><span class="it" aria-hidden="true" style="--x:95px;--y:-90px;--r:15deg;--d:0.22s;width:34px;height:34px;margin:-17px 0 0 -17px"><svg viewBox="0 0 50 50"><path d="M25 3l6.5 14 15 1.6-11.3 10 3.3 15L25 36l-13.5 7.6 3.3-15L3.5 18.6l15-1.6z" fill="#ffd400" stroke="#fff" stroke-width="2"/></svg></span><span class="it" aria-hidden="true" style="--x:0px;--y:-86px;--r:-6deg;--d:0.12s;width:70px;height:44px;margin:-22px 0 0 -35px"><svg viewBox="0 0 64 40"><path d="M4 4h44l14 16-14 16H4z" fill="#e8231b" stroke="#fff" stroke-width="2.5"/><circle cx="50" cy="20" r="3.5" fill="#fff"/><text x="25" y="27" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="18" fill="#fff">SALE</text></svg></span><span class="it" aria-hidden="true" style="--x:250px;--y:-30px;--r:20deg;--d:0.28s;width:26px;height:26px;margin:-13px 0 0 -13px"><svg viewBox="0 0 50 50"><path d="M25 3l6.5 14 15 1.6-11.3 10 3.3 15L25 36l-13.5 7.6 3.3-15L3.5 18.6l15-1.6z" fill="#ffd400" stroke="#fff" stroke-width="2"/></svg></span><button class="btn b-amber btn-xl" type="button" data-open-specials>See the specials →</button></span>
+  </div>
+</section>
+
+<style>
+/* Specials band: hover show (spotlight, moving stripes, bouncing heading, deals ticker) */
+.spec{position:relative;overflow:hidden;isolation:isolate}
+.spec .wrap{position:relative;z-index:1}
+.spec::before{content:"";position:absolute;inset:-60px;z-index:-1;opacity:0;transition:opacity .45s;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.09) 0 22px,transparent 22px 44px)}
+.spec::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 70%)}
+.spec.show::before{opacity:1;animation:specStripe 1.1s linear infinite}
+.spec.show::after{opacity:1}
+@keyframes specStripe{to{transform:translateX(48.5px)}}
+.spec h2 .w{display:inline-block;white-space:nowrap}
+.spec h2 .ch{display:inline-block;transition:color .3s}
+.spec.show h2 .ch{animation:specWave 1.4s ease-in-out infinite;animation-delay:calc(var(--i) * 45ms)}
+@keyframes specWave{0%,55%,100%{transform:none;color:#fff;text-shadow:none}15%{transform:translateY(-12px) rotate(-5deg) scale(1.12);color:#ffd400;text-shadow:0 0 18px #ffd400}30%{transform:translateY(3px) scale(.98)}}
+.spec .spark{position:absolute;z-index:0;pointer-events:none;color:#ffe680;font-size:var(--s);left:var(--l);top:var(--t);opacity:0;transform:scale(.3) rotate(0)}
+.spec.show .spark{animation:specSpark 1.8s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes specSpark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
+.spec-tick{position:absolute;left:0;right:0;bottom:0;z-index:1;height:36px;display:flex;align-items:center;overflow:hidden;background:rgba(0,0,0,.32);
+  transform:translateY(110%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s .45s}
+.spec.show .spec-tick{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+.spec-tick .tr{display:flex;flex:none;gap:0;white-space:nowrap;font:800 15px/1 Archivo,system-ui,sans-serif;animation:specTick 18s linear infinite}
+.spec-tick .tr span{padding:0 18px}
+.spec-tick .tr b{color:#ffd400}
+.spec-tick .tr i{font-style:normal;color:#ffd400;opacity:.8}
+@keyframes specTick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.spec-tick{display:none}}
+</style>
+<script>
+{
+  const band=document.getElementById('specials');
+  if(band){
+    const h=band.querySelector('h2');
+    if(h&&!h.querySelector('.ch')){let i=0;h.setAttribute('aria-label',h.textContent);
+      h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="ch" style="--i:'+(i++)+'">'+c+'</span>').join('')+'</span>').join(' ');}
+    [['6%','18%','18px','0s'],['22%','70%','14px','.5s'],['48%','12%','12px','.9s'],['63%','78%','20px','.3s'],['88%','22%','16px','1.2s'],['94%','70%','12px','.7s']]
+      .forEach(([l,t,s,d])=>{const x=document.createElement('span');x.className='spark';x.setAttribute('aria-hidden','true');x.textContent='✦';
+        x.style.cssText='--l:'+l+';--t:'+t+';--s:'+s+';--d:'+d;band.appendChild(x);});
+    const tick=document.createElement('div');tick.className='spec-tick';tick.setAttribute('aria-hidden','true');band.appendChild(tick);
+    const fill=()=>{const items=[...document.querySelectorAll('#deals .deal')].map(d=>{const n=d.querySelector('b'),p=d.querySelector('.price');
+        return '<span><b>'+(n?n.textContent:'')+'</b> '+(p?p.textContent:'')+' <i>★</i></span>';}).join('');
+      if(!items)return;tick.innerHTML='<div class="tr">'+items+items+items+items+'</div>';};
+    const on=()=>{if(!tick.firstChild)fill();band.classList.add('show');};
+    const off=()=>band.classList.remove('show');
+    band.addEventListener('pointerenter',on);band.addEventListener('pointerleave',off);
+    band.addEventListener('pointermove',e=>{const r=band.getBoundingClientRect();band.style.setProperty('--mx',(e.clientX-r.left)+'px');band.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    if(matchMedia('(hover: none)').matches&&'IntersectionObserver' in window){let t=0;
+      const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){on();clearTimeout(t);t=setTimeout(off,4500);}}},{threshold:.6});io.observe(band);}
+  }
+}
+</script>
+
+<!-- ===== EMAIL SIGN-UP: on/off from the dashboard (Specials → "Show the email sign-up").
+     Sign-ups are collected by Netlify Forms when the site is hosted on Netlify (Netlify dashboard → Forms, with email alerts and CSV export).
+     Using another service later (HighLevel, Mailchimp)? Change the form's action and the fetch() below. ===== -->
+<style>
+.signup{background:#1b1d21;color:#fff;position:relative;overflow:hidden}
+.signup::before{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#ffb40033,transparent 65%);pointer-events:none}
+.signup .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.signup h2{font-size:clamp(32px,5vw,48px)}.signup h2 em{font-style:normal;color:#ffb400}
+.signup .sl{color:rgba(255,255,255,.78);margin:10px 0 0;max-width:44ch}
+.su-form{display:grid;gap:12px}
+.su-row{display:flex;flex-wrap:wrap;gap:10px}
+.su-row input{flex:1 1 200px;min-height:54px;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:0 22px;font:600 16px Archivo,system-ui,sans-serif}
+.su-row input::placeholder{color:rgba(255,255,255,.6)}
+.su-row input:focus{outline:none;border-color:#ffb400;background:rgba(255,255,255,.12)}
+.su-btn{min-height:54px;border:0;border-radius:999px;padding:0 28px;background:#ffb400;color:#16181b;font:800 17px Archivo,system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.su-btn:hover{transform:translateY(-2px)}.su-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.su-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.82)}
+.su-check input{width:20px;height:20px;margin-top:1px;accent-color:#ffb400;flex:none}
+.su-msg{font-weight:700;min-height:1.4em;font-size:15px}
+.su-msg.err{color:#ffb3ad}
+.su-done{display:none;font-size:20px;font-weight:800}.su-done em{font-style:normal;color:#ffb400}
+.signup.done .su-form{display:none}.signup.done .su-done{display:block;animation:suPop .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes suPop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.su-hp{position:absolute;left:-9999px}
+@media(max-width:760px){.signup .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="signup band" id="signup" aria-labelledby="suTitle">
+  <div class="wrap">
+    <div>
+      <h2 id="suTitle">Be the <em>first</em> to know.</h2>
+      <p class="sl">Get this week's specials, new arrivals and giveaway news in your inbox before anyone else. No spam, just deals.</p>
+    </div>
+    <div>
+      <form class="su-form" id="suForm" name="specials-signup" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="specials-signup">
+        <input type="hidden" name="store" value="Loudon Stop N Go Market">
+        <p class="su-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="su-row">
+          <label class="su-hp" for="suName">First name</label>
+          <input id="suName" name="first_name" type="text" autocomplete="given-name" placeholder="First name (optional)" style="flex:1 1 250px;min-width:240px">
+          <label class="su-hp" for="suEmail">Email address</label>
+          <input id="suEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required style="flex:2 1 260px">
+        </div>
+        <label class="su-check"><input type="checkbox" name="age_21_plus" value="yes" required> I'm 21 or older and want Loudon Stop N Go Market specials and news by email. Unsubscribe anytime.</label>
+        <div class="su-row" style="align-items:center"><button class="su-btn" type="submit">Sign me up →</button><span class="su-msg" id="suMsg" role="status" aria-live="polite"></span></div>
+      </form>
+      <div class="su-done" role="status">You're on the list! <em>Watch your inbox</em> for this week's specials.</div>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const sec=document.getElementById('signup'),f=document.getElementById('suForm'),msg=document.getElementById('suMsg');
+  window.SETTINGS.then(S=>{if(S&&S.specials&&S.specials.signup_enabled===false)sec.remove();});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();msg.className='su-msg';msg.textContent='';
+    const email=f.email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.className='su-msg err';msg.textContent='Please enter a valid email address.';f.email.focus();return;}
+    if(!f.age_21_plus.checked){msg.className='su-msg err';msg.textContent='Please confirm you are 21 or older.';return;}
+    if(document.getElementById('devbar')||location.hash==='#framed'){msg.textContent='Preview only: sign-ups start collecting once the site is live.';return;}
+    const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Signing you up…';
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+      if(!r.ok)throw new Error(r.status);
+      sec.classList.add('done');
+    }catch(err){msg.className='su-msg err';msg.textContent="Sorry, that didn't go through. Please try again, or call the store.";}
+    finally{btn.disabled=false;}
+  });
+}
+</script>
+<!-- ===== END EMAIL SIGN-UP ===== -->
+
+<style>
+.faq .wrap{max-width:900px}
+.faq h2{margin-bottom:8px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:800;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;color:var(--mute);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--mute);max-width:68ch}
+.faq summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2>Questions? We have answers.</h2>
+    <p class="lead">Quick answers about Loudon Stop N Go Market on Highway 72.</p>
+    <details><summary>Do you sell cold beer?</summary><p>Yes. Domestic, imports and craft beer, from singles to cases, kept ice cold in our cooler wall. You must be 21+ with a valid photo ID.</p></details>
+    <details><summary>Do you sell cigarettes, tobacco and vapes?</summary><p>Yes. Cigarettes by the pack or carton, plus other tobacco products, vapes and botanical products. 21+ with valid ID.</p></details>
+    <details><summary>What are your hours?</summary><p>Monday to Friday 8:30 AM to 9 PM, Saturday 9 AM to 9 PM, and Sunday 10 AM to 9 PM. We are open 7 days a week.</p></details>
+    <details><summary>Where is the store?</summary><p>2350 TN-72 (Highway 72) in Loudon, Tennessee 37774. Call us at (423) 237-3629.</p></details>
+    <details><summary>Need something after 9 PM?</summary><p>Our sister store, Tobacco Outlet at 916 Mulberry St in Loudon, is open until 11 PM Monday through Saturday and until 10 PM on Sunday.</p></details>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do you sell cold beer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Domestic, imports and craft beer, from singles to cases, kept ice cold in our cooler wall. You must be 21+ with a valid photo ID."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you sell cigarettes, tobacco and vapes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Cigarettes by the pack or carton, plus other tobacco products, vapes and botanical products. 21+ with valid ID."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are your hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monday to Friday 8:30 AM to 9 PM, Saturday 9 AM to 9 PM, and Sunday 10 AM to 9 PM. We are open 7 days a week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the store?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2350 TN-72 (Highway 72) in Loudon, Tennessee 37774. Call us at (423) 237-3629."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Need something after 9 PM?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Our sister store, Tobacco Outlet at 916 Mulberry St in Loudon, is open until 11 PM Monday through Saturday and until 10 PM on Sunday."
+   }
+  }
+ ]
+}
+</script>
+
+<style>
+.visit .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.map{--mland:light-dark(#e9e6df,#22262b);--mblock:light-dark(#f6f4ef,#2b3036);--mroad:light-dark(#ffffff,#3a4048);
+  --mpark:light-dark(#cfe5c4,#24382b);--mwater:light-dark(#b8d8ec,#1d3346);--mhwyedge:light-dark(#d18f00,#8a5e00);
+  display:block;border-radius:16px;overflow:hidden;min-height:380px;background:var(--card);position:relative;text-decoration:none;color:inherit}
+.map svg,.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .pin{transform-origin:0 0;transition:transform .2s}
+.map:hover .pin{transform:translateY(-6px)}
+.tag{position:absolute;left:16px;top:16px;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+.tag b{display:block;font-size:16px}.tag span{font-size:14px;color:var(--mute)}
+.mapbtn{position:absolute;right:16px;bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.info{background:var(--asph);color:#fff;border-radius:16px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px}
+.info h2{color:#fff}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row .k{font-size:13px;letter-spacing:.04em;color:var(--amber);font-weight:800;margin-bottom:2px}
+.row a{text-decoration:none;font-weight:600;white-space:nowrap}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:5px 0;border-bottom:1px solid #33373d}.hours td:last-child{text-align:right;color:#d7d9dc}
+.note{font-size:13px;color:#9da2a8}
+.hours tr.today td{color:#fff;font-weight:800}.hours tr.today td:last-child{color:var(--amber)}
+.status{margin-top:10px;font-weight:800;font-size:15px}
+.status i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+</style>
+<section class="visit band" id="visit">
+  <div class="wrap">
+    <!-- Illustrated map (not to scale). Tapping it opens the real Google Maps listing.
+         Optional: to use a live Google map instead once the site is hosted, replace this whole <a class="map"> with:
+         <div class="map"><iframe title="Map to Stop N Go Market" loading="lazy" src="https://www.google.com/maps?q=2350+TN-72,+Loudon,+TN+37774&output=embed"></iframe></div> -->
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=2350+TN-72+Loudon+TN+37774" aria-label="Open Stop N Go Market, 2350 TN-72, Loudon TN in Google Maps">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="blk" width="80" height="80" patternUnits="userSpaceOnUse">
+            <rect width="80" height="80" fill="var(--mland)"/>
+            <rect x="8" y="8" width="64" height="64" rx="6" fill="var(--mblock)"/>
+          </pattern>
+          <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".35"/></filter>
+        </defs>
+        <rect width="800" height="520" fill="url(#blk)"/>
+        <!-- park + water -->
+        <path d="M0 360 C120 330 200 400 300 380 S470 430 520 520 L0 520Z" fill="var(--mpark)"/>
+        <path d="M560 0 C600 90 540 160 600 240 S760 300 800 380 L800 0Z" fill="var(--mwater)"/>
+        <!-- side roads -->
+        <g stroke="var(--mroad)" stroke-linecap="round" fill="none">
+          <path d="M0 150 L800 120" stroke-width="16"/>
+          <path d="M200 0 L240 520" stroke-width="14"/>
+          <path d="M470 0 L430 520" stroke-width="14"/>
+          <path d="M0 450 L800 470" stroke-width="12"/>
+        </g>
+        <!-- TN-72 highway -->
+        <path d="M-20 520 C180 400 300 300 420 270 S650 210 820 60" fill="none" stroke="var(--mhwyedge)" stroke-width="34" stroke-linecap="round"/>
+        <path d="M-20 520 C180 400 300 300 420 270 S650 210 820 60" fill="none" stroke="var(--amber)" stroke-width="24" stroke-linecap="round"/>
+        <path d="M-20 520 C180 400 300 300 420 270 S650 210 820 60" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="14 12"/>
+        <!-- highway shield -->
+        <g transform="translate(225 360)" filter="url(#sh)">
+          <circle r="26" fill="#fff" stroke="#1b1d21" stroke-width="3"/>
+          <text y="7" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="19" fill="#1b1d21">72</text>
+        </g>
+        <!-- store pin -->
+        <g transform="translate(420 262)">
+          <ellipse cx="0" cy="4" rx="22" ry="7" fill="#000" opacity=".3"/>
+          <g class="pin" filter="url(#sh)">
+            <path d="M0 0 C-10 -22 -34 -38 -34 -66 A34 34 0 1 1 34 -66 C34 -38 10 -22 0 0Z" fill="var(--red)" stroke="#fff" stroke-width="3"/>
+            <circle cx="0" cy="-66" r="13" fill="#fff"/>
+          </g>
+        </g>
+      </svg>
+      <div class="tag"><b>Stop N Go Market</b><span>2350 TN-72 · Loudon, TN</span></div>
+      <span class="btn b-red mapbtn">Open in Google Maps</span>
+    </a>
+    <div class="info">
+      <h2>Find us</h2>
+      <div class="row"><span class="dot" style="background:var(--red);margin-top:6px"></span>
+        <div><div class="k">Address</div>2350 TN-72<br>Loudon, TN 37774<br>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=2350+TN-72+Loudon+TN+37774" style="color:var(--amber)">Get directions →</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--amber);margin-top:6px"></span>
+        <div><div class="k">Phone</div><a href="tel:+14232373629">(423) 237-3629</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--amber);margin-top:6px"></span>
+        <div><div class="k">Enjoyed your visit?</div><a href="https://search.google.com/local/writereview?placeid=ChIJfYb62Rl5XogRHoZSB9Iq8yE" style="color:var(--amber)">★ Leave us a Google review →</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--go);margin-top:6px"></span>
+        <div style="flex:1"><div class="k">Hours</div>
+          <!-- HOURS: keep these matching your Google Business Profile exactly -->
+          <table class="hours"><tbody id="hoursBody">
+            <tr data-days="1,2,3,4,5"><td>Monday – Friday</td><td>8:30 AM – 9 PM</td></tr>
+            <tr data-days="6"><td>Saturday</td><td>9 AM – 9 PM</td></tr>
+            <tr data-days="0"><td>Sunday</td><td>10 AM – 9 PM</td></tr>
+          </tbody></table>
+          <div class="status" id="openNow"></div></div></div>
+      <p class="note">Must be 21+ with valid ID to purchase beer, tobacco, vapes and botanicals.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sis .card{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 28px;align-items:center;
+  border-radius:20px;padding:clamp(22px,3vw,34px);background:var(--sbg);color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.22);transition:transform .25s,box-shadow .25s}
+.sis .card:hover{transform:translateY(-4px);box-shadow:0 26px 56px rgba(0,0,0,.3)}
+.sis .card::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--sglow),transparent 65%);pointer-events:none}
+.sis .kick{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--sacc);margin-bottom:4px}
+.sis .nm{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.02;margin:0}.sis .nm em{font-style:normal;color:var(--sacc)}
+.sis p{margin:8px 0 10px;color:rgba(255,255,255,.85);max-width:52ch}
+.sis .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:rgba(255,255,255,.8)}
+.sis .meta b{color:var(--sacc);white-space:nowrap}.sis .meta span{white-space:nowrap}
+.sis .acts{display:flex;flex-direction:column;gap:10px;position:relative}
+.sis .go{background:var(--sacc);color:#111}.sis .dir{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.sis .go i{font-style:normal;display:inline-block;animation:sisArrow 1.1s ease-in-out infinite}
+@keyframes sisArrow{50%{transform:translateX(6px)}}
+.sis .mark{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.08);animation:sisBob 3s ease-in-out infinite}
+@keyframes sisBob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@media(max-width:760px){.sis .card{grid-template-columns:minmax(0,1fr)}.sis .acts{flex-direction:row;flex-wrap:wrap}.sis .mark{width:64px;height:64px}}
+</style>
+<section class="sis band" id="sister" style="padding-top:0;--sbg:#17331f;--sacc:#f6b93b;--sglow:rgba(240,90,40,.45)">
+  <div class="wrap"><div class="card">
+    <div class="mark"><svg width="50" height="50" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37 C6 30 4 14 20 3 C36 14 34 30 20 37Z" fill="#3f7a4c"/><path d="M20 37 V8 M20 18 L13 13 M20 24 L12 19 M20 18 L27 13 M20 24 L28 19" stroke="#bfe0b8" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="31" cy="33" r="4" fill="#f05a28"/></svg></div>
+    <div>
+      <div class="kick">OUR SISTER STORE</div>
+      <h3 class="nm">TOBACCO <em>OUTLET</em></h3>
+      <p>Looking for cartons, cigars or vapes? Swing by our sister store on Mulberry Street. It's open late, too.</p>
+      <div class="meta"><span><b>4.8 ★</b> 119 Google reviews</span><span>916 Mulberry St, Loudon</span><span>Open till 11 PM Mon–Sat</span><span>(865) 657-3697</span></div>
+    </div>
+    <div class="acts">
+      <!-- LINK: once the Tobacco Outlet site is live, change this href to its web address -->
+      <a class="btn go" data-preview="tobacco/index.html" href="https://www.google.com/maps/place/?q=place_id:ChIJPf8UPS1_XogRU_Ofdv2bbuM">Visit Tobacco Outlet <i>→</i></a>
+      <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774">Directions</a>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.foot{background:var(--asph);color:#b9bdc2;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.foot strong{color:#fff;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em}
+.foot a{text-decoration:none}
+</style>
+<footer class="foot band" style="padding-block:28px">
+  <div class="wrap">
+    <strong>STOP N GO MARKET</strong>
+    <span>2350 TN-72, Loudon, TN 37774 · <a href="tel:+14232373629">(423) 237-3629</a></span>
+    <span>© <span id="yr"></span> Loudon Stop N Go Market</span>
+  </div>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(10,11,13,.72)}
+.modal.open{display:grid}
+.box{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;border-top:10px solid var(--red);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .25s ease-out}
+
+.box .ph{border-radius:0;border-width:0 0 2px;min-height:170px}
+.sp-img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-bottom:4px solid var(--amber)}
+.box .in{padding:22px clamp(18px,4vw,30px) 26px}
+.modal.open .deal{animation:dealIn .5s cubic-bezier(.2,.9,.3,1.25) both}
+.modal.open .deal .price{animation:pricePop .5s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:inherit}
+@keyframes dealIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes pricePop{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pop{0%{transform:translateY(40px) scale(.85);opacity:0}60%{transform:translateY(-6px) scale(1.02);opacity:1}100%{transform:none}}
+.box{animation:pop .55s cubic-bezier(.2,.9,.3,1.2)!important}
+.tl{display:inline-flex;flex-direction:column;gap:3px;background:#111;padding:5px 4px;border-radius:7px;vertical-align:middle;margin-right:12px;position:relative;top:-4px}
+.tl i{width:9px;height:9px;border-radius:50%;background:#333;display:block}.tl i:nth-child(3){background:#1f9d55}
+.modal.open .tl i:nth-child(1){animation:tlr 1.4s both}.modal.open .tl i:nth-child(2){animation:tla 1.4s both}.modal.open .tl i:nth-child(3){animation:tlg 1.4s both}
+@keyframes tlr{0%,32%{background:#d7261e;box-shadow:0 0 8px #d7261e}33%,100%{background:#333;box-shadow:none}}
+@keyframes tla{0%,32%{background:#333}33%,65%{background:#ffb400;box-shadow:0 0 8px #ffb400}66%,100%{background:#333;box-shadow:none}}
+@keyframes tlg{0%,65%{background:#333}66%,100%{background:#1f9d55;box-shadow:0 0 8px #1f9d55}}
+.box h2{font-size:clamp(32px,6vw,44px)}
+.box .sub{color:var(--mute);margin:6px 0 16px;font-size:15px}
+.deal{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.deal b{display:block}.deal span{color:var(--mute);font-size:14px}
+.price{font-family:Anton,Impact,sans-serif;font-size:28px;color:var(--red);white-space:nowrap}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.box .cta{margin-top:20px}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<div class="modal" id="specialsModal" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close specials" data-close>×</button>
+    <img class="sp-img" src="images/specials.jpg" width="1200" height="400" alt="Ice-cold beer, sodas, energy drinks and chips on ice">
+
+    <div class="in">
+      <h2 id="spTitle"><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span>Today's specials</h2>
+      <p class="sub" id="spSub"></p>
+      <div id="deals"></div>
+      <div class="cta">
+        <a class="btn b-red" href="https://www.google.com/maps/dir/?api=1&destination=2350+TN-72+Loudon+TN+37774">Come grab it</a>
+        <button class="btn b-ghost" type="button" data-close>Maybe later</button>
+      </div>
+      <p class="fine">While supplies last. Prices plus tax. 21+ with ID for alcohol.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* ===== EDIT YOUR SPECIALS HERE =====
+   These are SAMPLE deals. Change name, detail and price, add or remove lines.
+   Set validThrough to the last day of the deal (YYYY-MM-DD) or leave "" for none. */
+let SPECIALS = {
+  validThrough: "",
+  deals: [
+    {name:"12-pack domestic beer", detail:"Cans, ice cold", price:"$X.XX"},
+    {name:"Energy drinks", detail:"Mix & match any 2 (16 oz)", price:"2 for $X"},
+    {name:"Large bag of chips", detail:"Any flavor", price:"$X.XX"},
+    {name:"20 oz soda", detail:"Any 2 bottles", price:"2 for $X"}
+  ]
+};
+
+/* Product categories (from in-store photos) */
+const CATS = [
+  {t:"Cold beer & beer cave", c:"var(--red)", src:"images/cats/beer.jpg", d:"Walk-in beer cave plus a full wall of coolers: singles, 6-packs, 12-packs and cases, domestic and imported.",
+   b:"Budweiser, Bud Light, Michelob Ultra, Coors Light, Busch Light, Modelo, Corona, Pacifico, Victoria, Heineken, Guinness, Kona, Lagunitas, Shock Top"},
+  {t:"Hard seltzers & malt drinks", c:"var(--amber)", src:"images/cats/seltzers.jpg", d:"Variety packs and singles of hard seltzers, flavored malt drinks and ready-to-drink cocktails.",
+   b:"White Claw, Smirnoff Ice, Jack Daniel's Country Cocktails"},
+  {t:"Sodas & soft drinks", c:"var(--go)", src:"images/cats/sodas.jpg", d:"Two Coca-Cola ice-cold coolers: 20 oz bottles, 2-liters and glass bottles.",
+   b:"Coca-Cola, Diet Coke, Sprite, Dr Pepper, Fanta, Mountain Dew"},
+  {t:"Energy drinks", c:"var(--red)", src:"images/cats/energy.jpg", d:"A full cooler of energy drinks in every flavor, plus a Red Bull fridge right by the counter.",
+   b:"Monster, Red Bull, Bang"},
+  {t:"Sports drinks & water", c:"var(--amber)", src:"images/cats/water.jpg", d:"Sports drinks, bottled water and big jugs, kept cold for work days and road trips.",
+   b:"Gatorade, BodyArmor"},
+  {t:"Cigarettes & nicotine", c:"var(--red)", src:"images/cats/cigars.jpg", d:"Packs and cartons behind the counter, plus nicotine pouches and dip.",
+   b:"Marlboro, Basic, on!, Grizzly, Husky, NJOY"},
+  {t:"Pipe & roll-your-own tobacco", c:"var(--amber)", src:"images/cats/pipe-tobacco.jpg", d:"A whole wall of pipe and rolling tobacco in big bags, plus rolling machines.",
+   b:"Criss Cross, Southern Steel, Gambler, Black Ops, Traffic, Cherokee, Big Duke, Top-O-Matic"},
+  {t:"Vapes & smoke accessories", c:"var(--go)", src:"images/cats/vapes.jpg", d:"Lit display cases of disposable vapes, plus lighters, butane and glass. 21+ with valid ID.",
+   b:"RAZ, Geek Bar, Cosmic Gas"},
+  {t:"Botanicals", c:"var(--red)", src:"images/cats/botanicals.jpg", d:"Hemp and botanical products in lit display cases by the counter. 21+ with valid ID. Ask at the counter about what's in stock."}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+const BOT_ART=`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg2" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#244a2c"/><stop offset="1" stop-color="#0d1a10"/></radialGradient><linearGradient id="jar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d98a2b"/><stop offset="1" stop-color="#7a3d0c"/></linearGradient></defs><rect width="400" height="300" fill="url(#bg2)"/><g fill="#6fbf73"><path d="M60 250c10-60 40-90 80-110-10 40-30 80-80 110z"/><path d="M330 245c-14-50-40-80-78-96 6 38 30 72 78 96z" fill="#4f9a55"/></g><g><rect x="120" y="120" width="70" height="120" rx="14" fill="url(#jar)"/><rect x="126" y="104" width="58" height="22" rx="6" fill="#1b1b22"/><rect x="132" y="160" width="46" height="40" rx="6" fill="#f3ead8"/><rect x="128" y="130" width="8" height="100" rx="4" fill="#fff" opacity=".3"/></g><g><rect x="210" y="150" width="46" height="90" rx="10" fill="url(#jar)"/><rect x="223" y="122" width="20" height="32" rx="5" fill="#1b1b22"/><rect x="216" y="180" width="34" height="30" rx="5" fill="#f3ead8"/></g><g fill="#8fd694"><ellipse cx="286" cy="236" rx="20" ry="9"/><ellipse cx="94" cy="238" rx="16" ry="7"/></g><rect y="262" width="400" height="38" fill="#000" opacity=".3"/></svg>`;
+const VAPE_ART=`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="vg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2a1f4a"/><stop offset="1" stop-color="#0c0d12"/></radialGradient><linearGradient id="v1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset="1" stop-color="#8b3dff"/></linearGradient><linearGradient id="v2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3fe0ff"/><stop offset="1" stop-color="#1d6bff"/></linearGradient><linearGradient id="v3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8ff4a"/><stop offset="1" stop-color="#16a34a"/></linearGradient><linearGradient id="v4" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd400"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs><rect width="400" height="300" fill="url(#vg)"/><g opacity=".5"><circle cx="70" cy="60" r="3" fill="#ff5fa2"/><circle cx="330" cy="50" r="2.5" fill="#3fe0ff"/><circle cx="350" cy="220" r="3" fill="#b8ff4a"/><circle cx="45" cy="230" r="2.5" fill="#ffd400"/></g><path d="M118 80c-14-16 6-30-6-48M190 62c-12-14 6-26-4-42M262 74c-14-16 6-28-6-46" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="rotate(-10 120 190)"><rect x="92" y="96" width="56" height="150" rx="16" fill="url(#v1)"/><rect x="108" y="80" width="24" height="22" rx="7" fill="#1b1b22"/><rect x="100" y="140" width="40" height="44" rx="8" fill="#fff" opacity=".9"/><rect x="98" y="104" width="7" height="130" rx="3.5" fill="#fff" opacity=".3"/></g><g><rect x="164" y="84" width="62" height="168" rx="18" fill="url(#v2)"/><rect x="181" y="66" width="28" height="24" rx="8" fill="#1b1b22"/><rect x="172" y="132" width="46" height="50" rx="9" fill="#fff" opacity=".9"/><rect x="170" y="92" width="8" height="150" rx="4" fill="#fff" opacity=".3"/></g><g transform="rotate(9 270 190)"><rect x="242" y="98" width="56" height="148" rx="16" fill="url(#v3)"/><rect x="258" y="82" width="24" height="22" rx="7" fill="#1b1b22"/><rect x="250" y="142" width="40" height="44" rx="8" fill="#fff" opacity=".9"/><rect x="248" y="106" width="7" height="128" rx="3.5" fill="#fff" opacity=".3"/></g><g transform="rotate(16 330 230)"><rect x="318" y="196" width="26" height="62" rx="6" fill="url(#v4)"/><rect x="321" y="184" width="20" height="14" rx="3" fill="#cfd3da"/></g><rect y="262" width="400" height="38" fill="#000" opacity=".35"/></svg>`;
+document.getElementById('cats').innerHTML = CATS.map(x=>`
+  <article class="cat ci" style="--c:${x.c}">
+    <div class="imgw">${x.src?`<img class="cat-img" src="${esc(x.src)}" alt="${esc(x.t)} at Loudon Stop and Go Market" width="720" height="540" loading="lazy">`:`<div class="cat-art" aria-hidden="true">${x.t==="Botanicals"?BOT_ART:VAPE_ART}</div>`}</div>
+    <div class="t"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.b?`<p class="brands"><b>Brands:</b> ${esc(x.b)}</p>`:''}</div>
+  </article>`).join('');
+
+const renderDeals=(fromFile)=>{
+document.getElementById('deals').innerHTML = SPECIALS.deals.map((d,i)=>`
+  <div class="deal" style="animation-delay:${(.35+i*.1).toFixed(2)}s"><div><b>${esc(d.name)}</b><span>${esc(d.detail)}</span></div><div class="price">${esc(d.price)}</div></div>`).join('');
+
+const sub=document.getElementById('spSub');
+if(SPECIALS.validThrough){
+  const [y,m,dd]=SPECIALS.validThrough.split('-').map(Number);
+  sub.textContent='Good through '+new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'.';
+} else sub.textContent=fromFile?'Stop in and save.':'Stop in and save. Sample deals shown; edit them in the page code.';
+};
+renderDeals(false);
+/* Apply the owner's specials settings: on/off switch, pop-up switch, deals, and auto-hide after the 'good through' date */
+let specialsOn=true, popupOK=true;
+const hideSpecials=()=>{specialsOn=false;const b=document.getElementById('specials');if(b)b.remove();document.querySelectorAll('a[href="#specials"]').forEach(a=>a.remove());};
+const specialsReady=window.SETTINGS.then(S=>{const sp=S&&S.specials;if(!sp)return;
+  if(sp.enabled===false)return hideSpecials();
+  SPECIALS={validThrough:String(sp.valid_through||'').slice(0,10),deals:Array.isArray(sp.deals)?sp.deals.filter(d=>d&&d.name):[]};
+  if(SPECIALS.validThrough){const [y,m,d]=SPECIALS.validThrough.split('-').map(Number);if(new Date(y,m-1,d,23,59,59)<new Date())return hideSpecials();}
+  if(!SPECIALS.deals.length)return hideSpecials();
+  popupOK=sp.popup_on_visit!==false; renderDeals(true);
+  if(sp.banner){const im=document.querySelector('.sp-img');if(im)im.src=sp.banner;}});
+
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Google rating badge */
+{const r=document.getElementById('rating'),v=r.dataset.rating,n=r.dataset.count;
+ if(v){document.getElementById('rNum').textContent=v;
+   document.getElementById('rTxt').textContent=(n?n+' ':'')+'Google reviews';
+   r.setAttribute('aria-label','Rated '+v+' out of 5 stars'+(n?' from '+n+' Google reviews':'')+'. Read reviews on Google');}
+ else r.setAttribute('aria-label','Read our reviews on Google');}
+
+/* Open / closed status in store time (Eastern). Minutes after midnight; day 0 = Sunday */
+const HOURS={0:[600,1260],1:[510,1260],2:[510,1260],3:[510,1260],4:[510,1260],5:[510,1260],6:[540,1260]};
+try{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), mins=(+p.hour%24)*60+(+p.minute);
+  document.querySelectorAll('#hoursBody tr').forEach(r=>{if(r.dataset.days.split(',').map(Number).includes(day))r.classList.add('today');});
+  const [o,c]=HOURS[day], fmt=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?' AM':' PM');};
+  const s=document.getElementById('openNow');
+  if(mins>=o&&mins<c) s.innerHTML='<i style="background:var(--go)"></i>Open now · closes at '+fmt(c);
+  else{const next=mins<o?'today at '+fmt(o):'tomorrow at '+fmt(HOURS[(day+1)%7][0]);s.innerHTML='<i style="background:var(--red)"></i>Closed now · opens '+next;}
+}catch(e){}
+
+const modal=document.getElementById('specialsModal');
+let lastFocus=null;
+const openM=()=>{lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';modal.querySelector('.x').focus();};
+const closeM=()=>{modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();};
+
+/* Fun click burst: confetti (Stop N Go) or rising embers (Tobacco Outlet) */
+const burst=(el,colors,rise)=>{
+  if(!el||!el.getBoundingClientRect||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  el.animate&&el.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,N=rise?40:60;
+  for(let i=0;i<N;i++){
+    const d=document.createElement('i'),s=rise?3+Math.random()*6:6+Math.random()*9;
+    d.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;width:'+s+'px;height:'+(rise?s:s*(Math.random()<.5?1:.45))+'px;background:'+colors[i%colors.length]+
+      ';border-radius:'+(rise||Math.random()<.4?'50%':'2px')+';z-index:80;pointer-events:none;'+(rise?'box-shadow:0 0 8px '+colors[i%colors.length]:'');
+    document.body.appendChild(d);
+    const a=rise?(-Math.PI/2+(Math.random()-.5)*1.6):Math.random()*Math.PI*2, v=rise?160+Math.random()*320:140+Math.random()*280,
+      dx=Math.cos(a)*v, dy=Math.sin(a)*v-(rise?0:140), spin=Math.random()*900-450;
+    const kf=rise
+      ?[{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+(dx*.6)+'px,'+(dy*.6)+'px) scale(1.1)',opacity:1,offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.2)',opacity:0}]
+      :[{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:'translate('+(dx*.75)+'px,'+dy+'px) rotate('+(spin/2)+'deg)',opacity:1,offset:.45},{transform:'translate('+dx+'px,'+(dy+340)+'px) rotate('+spin+'deg)',opacity:0}];
+    const an=d.animate(kf,{duration:(rise?1300:1200)+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)',delay:Math.random()*80});
+    an.onfinish=()=>d.remove();
+  }
+};
+document.querySelectorAll('[data-open-specials]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();burst(e.currentTarget,['#d7261e','#ffb400','#1f9d55','#ffffff']);openM();}));
+modal.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeM));
+modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM();});
+
+/* Pop up once per visit, 1.5 seconds after the page opens */
+specialsReady.then(()=>{
+  if(!specialsOn||!popupOK)return;
+  let seen=false;
+  try{seen=sessionStorage.getItem('sng_specials_seen')==='1';}catch(e){}
+  if(!seen&&SPECIALS.deals.length){
+    setTimeout(()=>{openM();try{sessionStorage.setItem('sng_specials_seen','1');}catch(e){}},1500);
+  }
+});
+}
+</script>
+</body>
+</html>

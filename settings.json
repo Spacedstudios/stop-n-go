@@ -1,0 +1,88 @@
+{
+  "specials": {
+    "enabled": true,
+    "popup_on_visit": true,
+    "valid_through": "",
+    "banner": "images/specials.jpg",
+    "signup_enabled": true,
+    "deals": [
+      {
+        "name": "12-pack domestic beer",
+        "detail": "Cans, ice cold",
+        "price": "$X.XX"
+      },
+      {
+        "name": "Energy drinks",
+        "detail": "Mix & match any 2 (16 oz)",
+        "price": "2 for $X"
+      },
+      {
+        "name": "Large bag of chips",
+        "detail": "Any flavor",
+        "price": "$X.XX"
+      },
+      {
+        "name": "20 oz soda",
+        "detail": "Any 2 bottles",
+        "price": "2 for $X"
+      }
+    ]
+  },
+  "giveaway": {
+    "enabled": true,
+    "ribbon": "ENTER TO WIN!",
+    "lead": "Shop with us this month and earn entries into our big holiday drawing.",
+    "draw_date": "2026-12-30T18:00",
+    "hide_after": "2027-01-01T00:00",
+    "draw_note": "for the drawing and FREE refreshments!",
+    "prizes": [
+      {
+        "name": "55\" FLAT SCREEN TV",
+        "note": "Grand prize",
+        "image": "images/tv.jpg",
+        "effect": "shine"
+      },
+      {
+        "name": "MONSTER SPEAKER",
+        "note": "Light-up party speaker",
+        "image": "images/speaker.jpg",
+        "effect": "thump"
+      },
+      {
+        "name": "AIRPODS",
+        "note": "Wireless earbuds",
+        "image": "images/airpods.jpg",
+        "effect": "tilt"
+      }
+    ],
+    "entries": [
+      {
+        "label": "1 entry for each",
+        "detail": "purchase of beer, cigarettes and tobacco products",
+        "amount": "$20"
+      },
+      {
+        "label": "1 entry for every",
+        "detail": "spent on disposable vapes, THC vapes, mushrooms, etc.",
+        "amount": "$44.99"
+      },
+      {
+        "label": "1 entry for every",
+        "detail": "purchase in botanical products",
+        "amount": "$99.99"
+      },
+      {
+        "label": "1 entry for each",
+        "detail": "spent on lottery tickets",
+        "amount": "$100"
+      }
+    ],
+    "button": "Come get your entries",
+    "fine_print": "Must be 21+ to purchase age-restricted products. See store for official rules."
+  },
+  "jingle": {
+    "enabled": true,
+    "label": "♪ Play the Stop N Go jingle",
+    "file": "audio/jingle-market.mp3"
+  }
+}
