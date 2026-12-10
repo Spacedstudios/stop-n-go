@@ -6,7 +6,7 @@
 window.SETTINGS=fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loudon Stop N Go Market | Beer, Cigarettes &amp; Snacks in Loudon, TN</title>
-<meta name="description" content="Convenience store on Highway 72 (TN-72) in Loudon, TN. Ice-cold beer, cigarettes, vapes, sodas, energy drinks and snacks. Open 7 days. Call (423) 237-3629.">
+<meta name="description" content="Convenience store with a drive-thru on Highway 72 (TN-72) in Loudon, TN. Ice-cold beer, cigarettes, vapes, sodas, energy drinks and snacks. Open 7 days. Call (423) 237-3629.">
 <meta property="og:title" content="Loudon Stop N Go Market | Convenience Store in Loudon, TN">
 <meta property="og:description" content="Ice-cold beer, cigarettes, vapes, drinks and snacks on Highway 72 in Loudon. Stop in. Grab it. Go.">
 <meta property="og:type" content="website">
@@ -29,12 +29,17 @@ window.SETTINGS=fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():
   "@type": "ConvenienceStore",
   "name": "Loudon Stop N Go Market",
   "alternateName": ["Stop N Go Market", "Loudon Stop and Go Market", "Loudon Stop & Go Market"],
-  "description": "Convenience store on Highway 72 in Loudon, Tennessee selling ice-cold beer, cigarettes and tobacco, vapes, sodas, energy drinks and snacks.",
+  "description": "Convenience store on Highway 72 in Loudon, Tennessee selling ice-cold beer, cigarettes and tobacco, vapes, sodas, energy drinks and snacks. The store has a drive-thru.",
   "priceRange": "$",
   "currenciesAccepted": "USD",
   "areaServed": {"@type": "City", "name": "Loudon, Tennessee"},
   "geo": {"@type": "GeoCoordinates", "latitude": 35.7206112, "longitude": -84.3661956},
   "telephone": "+1-423-237-3629",
+  "amenityFeature": {
+    "@type": "LocationFeatureSpecification",
+    "name": "Drive-thru",
+    "value": true
+  },
   "image": "images/storefront.jpg",
   "address": {
     "@type": "PostalAddress",
@@ -181,6 +186,8 @@ a{color:inherit}
 .rating small{font-size:14px;color:#d7d9dc;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .addr{margin-top:22px;font-size:15px;color:#b9bdc2}
 .addr strong{color:#fff}
+.dt-fact{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:14px 0 0;max-width:100%;font-size:15px;color:#d7d9dc}
+.dt-fact b{display:inline-flex;align-items:center;background:var(--amber);color:#16181b;font:800 13px/1 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:8px 12px;white-space:nowrap}
 .hero-img{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:clamp(240px,34vw,520px);object-fit:cover;border-radius:16px;
   box-shadow:0 0 0 4px var(--amber),0 24px 60px rgba(0,0,0,.5);background:#24272c}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
@@ -202,6 +209,7 @@ a{color:inherit}
         <a class="btn b-ghost" href="https://search.google.com/local/writereview?placeid=ChIJfYb62Rl5XogRHoZSB9Iq8yE">★ Leave a review</a>
       </div>
       <div class="addr"><strong>2350 TN-72, Loudon, TN 37774</strong> · <span style="white-space:nowrap">(423) 237-3629</span></div>
+      <p class="dt-fact"><b>Drive-thru</b><span>Yes, this store has one.</span></p>
     </div>
     <div class="hero-media">
     <img class="hero-img" src="images/storefront.jpg" width="1600" height="900" fetchpriority="high"
@@ -286,9 +294,9 @@ a{color:inherit}
 <section class="dthru" aria-labelledby="dtTitle" style="--dt-bg:#1b1d21;--dt-a:#d7261e;--dt-c:#ffb400;--dt-ink:#16181b">
   <div class="wrap dt-in">
     <div>
-      <span class="dt-tag">STAY IN YOUR CAR</span>
-      <h2 id="dtTitle">Drive-thru <span>open</span></h2>
-      <p>Roll up to the window for cold drinks, snacks and smokes. We'll hand it right out, no parking needed.</p>
+      <span class="dt-tag">THIS STORE</span>
+      <h2 id="dtTitle">Drive-thru <span>here</span></h2>
+      <p>Yes. Loudon Stop N Go Market has a drive-thru.</p>
     </div>
     <div class="dt-scene" aria-hidden="true">
       <div class="dt-road"></div>
@@ -720,6 +728,7 @@ if(window.ResizeObserver)new ResizeObserver(set).observe(h);else addEventListene
     <details><summary>Do you sell cigarettes, tobacco and vapes?</summary><p>Yes. Cigarettes by the pack or carton, plus other tobacco products, vapes and botanical products. 21+ with valid ID.</p></details>
     <details><summary>What are your hours?</summary><p>Monday to Friday 8:30 AM to 9 PM, Saturday 9 AM to 9 PM, and Sunday 10 AM to 9 PM. We are open 7 days a week.</p></details>
     <details><summary>Where is the store?</summary><p>2350 TN-72 (Highway 72) in Loudon, Tennessee 37774. Call us at (423) 237-3629.</p></details>
+    <details><summary>Do you have a drive-thru?</summary><p>Yes. Loudon Stop N Go Market has a drive-thru.</p></details>
     <details><summary>Need something after 9 PM?</summary><p>Our sister store, Tobacco Outlet at 916 Mulberry St in Loudon, is open until 11 PM Monday through Saturday and until 10 PM on Sunday.</p></details>
   </div>
 </section>
@@ -758,6 +767,14 @@ if(window.ResizeObserver)new ResizeObserver(set).observe(h);else addEventListene
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "2350 TN-72 (Highway 72) in Loudon, Tennessee 37774. Call us at (423) 237-3629."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you have a drive-thru?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Loudon Stop N Go Market has a drive-thru."
    }
   },
   {
@@ -849,6 +866,8 @@ if(window.ResizeObserver)new ResizeObserver(set).observe(h);else addEventListene
         <a href="https://www.google.com/maps/dir/?api=1&destination=2350+TN-72+Loudon+TN+37774" style="color:var(--amber)">Get directions →</a></div></div>
       <div class="row"><span class="dot" style="background:var(--amber);margin-top:6px"></span>
         <div><div class="k">Phone</div><a href="tel:+14232373629">(423) 237-3629</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--go);margin-top:6px"></span>
+        <div><div class="k">Drive-thru</div>Yes, this store has a drive-thru.</div></div>
       <div class="row"><span class="dot" style="background:var(--amber);margin-top:6px"></span>
         <div><div class="k">Enjoyed your visit?</div><a href="https://search.google.com/local/writereview?placeid=ChIJfYb62Rl5XogRHoZSB9Iq8yE" style="color:var(--amber)">★ Leave us a Google review →</a></div></div>
       <div class="row"><span class="dot" style="background:var(--go);margin-top:6px"></span>
