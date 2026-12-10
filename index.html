@@ -141,7 +141,11 @@ a{color:inherit}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding:10px 2px}
 .nav a:hover{opacity:1;color:var(--amber)}
 .nav .btn{min-height:44px;padding:0 18px}
-@media(max-width:640px){.nav a:not(.btn):not(.m){display:none}.nav{gap:6px 14px}.nav .btn .full{display:none}}
+.nav a.sp-open{min-height:48px;padding:0 16px;background:var(--amber);color:#1b1d21;opacity:1;white-space:nowrap}
+.nav a.sp-open:hover{color:#1b1d21;opacity:1}
+@media(max-width:640px){.nav a:not(.btn):not(.m){display:none}.nav{gap:6px 14px}.nav .btn .full{display:none}
+  .nav:has(a.sp-open){flex:1 1 100%}
+  .nav a.sp-open{flex:1;justify-content:center;padding:0 14px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -153,7 +157,7 @@ a{color:inherit}
     <nav class="nav" aria-label="Main">
       <a href="#giveaway" style="color:var(--amber)">Giveaway</a>
       <a href="#carry">What we carry</a>
-      <a href="#specials" data-open-specials>Specials</a>
+      <a class="btn b-amber sp-open" href="#specials" data-open-specials aria-haspopup="dialog" aria-controls="specialsModal">This Week's Specials</a>
       <a href="#visit">Find us</a>
       <a class="btn b-red" href="tel:+14232373629" aria-label="Call (423) 237-3629">Call<span class="full"> (423) 237-3629</span></a>
     </nav>
@@ -1018,15 +1022,15 @@ if(SPECIALS.validThrough){
 } else sub.textContent=fromFile?'Stop in and save.':'Stop in and save. Sample deals shown; edit them in the page code.';
 };
 renderDeals(false);
-/* Apply the owner's specials settings: on/off switch, pop-up switch, deals, and auto-hide after the 'good through' date */
-let specialsOn=true, popupOK=true;
-const hideSpecials=()=>{specialsOn=false;const b=document.getElementById('specials');if(b)b.remove();document.querySelectorAll('a[href="#specials"]').forEach(a=>a.remove());};
-const specialsReady=window.SETTINGS.then(S=>{const sp=S&&S.specials;if(!sp)return;
+/* Apply the owner's specials settings: on/off switch, deals, and auto-hide after the 'good through' date.
+   The specials panel opens only from a button. It never opens on its own. */
+const hideSpecials=()=>{const b=document.getElementById('specials');if(b)b.remove();document.querySelectorAll('a[href="#specials"],[data-open-specials]').forEach(a=>a.remove());};
+window.SETTINGS.then(S=>{const sp=S&&S.specials;if(!sp)return;
   if(sp.enabled===false)return hideSpecials();
   SPECIALS={validThrough:String(sp.valid_through||'').slice(0,10),deals:Array.isArray(sp.deals)?sp.deals.filter(d=>d&&d.name):[]};
   if(SPECIALS.validThrough){const [y,m,d]=SPECIALS.validThrough.split('-').map(Number);if(new Date(y,m-1,d,23,59,59)<new Date())return hideSpecials();}
   if(!SPECIALS.deals.length)return hideSpecials();
-  popupOK=sp.popup_on_visit!==false; renderDeals(true);
+  renderDeals(true);
   if(sp.banner){const im=document.querySelector('.sp-img');if(im)im.src=sp.banner;}});
 
 
@@ -1079,16 +1083,6 @@ document.querySelectorAll('[data-open-specials]').forEach(b=>b.addEventListener(
 modal.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeM));
 modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM();});
-
-/* Pop up once per visit, 1.5 seconds after the page opens */
-specialsReady.then(()=>{
-  if(!specialsOn||!popupOK)return;
-  let seen=false;
-  try{seen=sessionStorage.getItem('sng_specials_seen')==='1';}catch(e){}
-  if(!seen&&SPECIALS.deals.length){
-    setTimeout(()=>{openM();try{sessionStorage.setItem('sng_specials_seen','1');}catch(e){}},1500);
-  }
-});
 }
 </script>
 </body>
